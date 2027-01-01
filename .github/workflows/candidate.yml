@@ -1,0 +1,34 @@
+name: Candidate
+
+# Manual, offline-safe packaging of the app as an npm tarball for spot verification
+# (e.g. in a throwaway environment). Publishes nothing to npm; the tarball is
+# uploaded as an artifact instead. The e2e job already covers boot smoke.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22.19.0
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      # P1's headline number: the server no longer evaluates the shell's module tree.
+      - name: Report the page payload
+        run: |
+          wc -c .next/server/app/page.js
+          du -sh .next/server
+      - run: npm pack
+      - uses: actions/upload-artifact@v7
+        with:
+          name: pi-web-candidate
+          path: agegr-pi-web-*.tgz
+          retention-days: 7
