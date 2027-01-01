@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { AppShell } from "@/components/AppShell";
+import { AppShellLoader } from "@/components/AppShellLoader";
 import { I18nProvider } from "@/hooks/useI18n";
 import { EARLY_READS_SCRIPT } from "@/lib/early-reads-script";
 
@@ -9,7 +9,7 @@ export default function Home() {
       <script dangerouslySetInnerHTML={{ __html: EARLY_READS_SCRIPT }} />
       <Suspense>
         <I18nProvider waitForLocale>
-          <AppShell />
+          <AppShellLoader />
         </I18nProvider>
       </Suspense>
     </>
