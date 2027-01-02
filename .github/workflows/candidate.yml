@@ -21,7 +21,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      # P1's headline number: the server no longer evaluates the shell's module tree.
+      # Report the page payload size (useful when comparing packaging options).
       - name: Report the page payload
         run: |
           wc -c .next/server/app/page.js
